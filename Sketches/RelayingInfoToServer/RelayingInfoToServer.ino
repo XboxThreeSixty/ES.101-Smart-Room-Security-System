@@ -1,4 +1,4 @@
-#include <WiFiS3.h>
+#include <ESP8266WiFi.h>
 #include <ArduinoJson.h>
 const char* ssid = "BPstudent";
 const char* pass = "studentuse";
