@@ -3,11 +3,15 @@ import sqlite3
 
 app = Flask(__name__)
 
-@app.route("post/<event>", methods = ["POST"])
-def post(event):
-    if(event == "reed"):
+@app.route("/event", methods = ["GET"])
+def event():
+    data = request.get_json(silent=True) or {}
+    reedValue = data.get("reed", "Value not provided or couldn't locate")
+    motionValue = data.get("motion", "Value not provided or couldn't locate")
+
+    if(reedValue):
         print("The Magnetic reed switch detected movement")
-    else:
+    if(motionValue):
         print("The motion sensor deteced movement")
 
 if __name__ == "__main__":
