@@ -9,10 +9,11 @@ def event():
     reedValue = data.get("reed", "Value not provided or couldn't locate")
     motionValue = data.get("motion", "Value not provided or couldn't locate")
 
-    if(reedValue):
+    if reedValue:
         print("The Magnetic reed switch detected movement")
-    if(motionValue):
+    if motionValue:
         print("The motion sensor deteced movement")
+    return "hi"
 
 if __name__ == "__main__":
-    app.run(debug = True)
+    app.run(host = "0.0.0.0", port = 3000, debug = True)

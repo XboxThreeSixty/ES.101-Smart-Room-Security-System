@@ -19,8 +19,12 @@ void setup() {
   Serial.begin(9600);
   pinMode(reedPin, INPUT_PULLUP);
   pinMode(motionPin, INPUT);
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  
+  WiFi.begin(ssid, pass);
 
-  while(WiFi.begin(ssid, pass) != WL_CONNECTED) {
+  while(WiFi.status()!= WL_CONNECTED) {
     Serial.println("Connecting to WiFi...");
     delay(3000);
   }
@@ -52,10 +56,10 @@ void loop() {
     doc["motion"] = false;
   }
 
+  serializeJson(doc, output);
   if(doc["reed"] || doc["motion"]) {
-    serializeJson(doc, output);
     if (client.connect(host, port)) {
-      client.println("GET /math HTTP/1.1");
+      client.println("GET /event HTTP/1.1");
       client.print("Host: ");
       client.println(host);
       client.println("Content-Type: application/json");
