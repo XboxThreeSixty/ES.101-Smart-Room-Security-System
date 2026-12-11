@@ -1,18 +1,22 @@
 from flask import Flask, request
 import sqlite3
+import datetime
 
 app = Flask(__name__)
+connect = sqlite3.connect("database.db")
 
-@app.route("/event", methods = ["GET"])
+@app.route("/event", methods = ["POST"])
 def event():
     data = request.get_json(silent=True) or {}
     reedValue = data.get("reed", "Value not provided or couldn't locate")
     motionValue = data.get("motion", "Value not provided or couldn't locate")
+    connect = sqlite3.connect("database.db")
+    cursor = connect.cursor()
 
-    if reedValue:
-        print("The Magnetic reed switch detected movement")
-    if motionValue:
-        print("The motion sensor deteced movement")
+    if reedValue == 1 or motionValue == 1:
+        print(f"Reed = {reedValue} Motion = {motionValue}")
+        cursor.execute("INSERT INTO events (reed, motion, time) VALUES(?, ?, ?)", (reedValue, motionValue, datetime.datetime.now()))
+        connect.commit()
     return "hi"
 
 if __name__ == "__main__":

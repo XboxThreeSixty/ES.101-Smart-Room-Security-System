@@ -43,23 +43,21 @@ void loop() {
   motionVal = digitalRead(motionPin);
 
   if(reedVal == HIGH) {
-    Serial.println("Reed Switch detects movement");
-    doc["reed"] = true;
+    doc["reed"] = 1;
   } else {
-    doc["reed"] = false;
+    doc["reed"] = 0;
   }
 
   if(motionVal == HIGH) {
-    Serial.println("PIR Sensor detects movement");
-    doc["motion"] = true;
+    doc["motion"] = 1;
   } else {
-    doc["motion"] = false;
+    doc["motion"] = 0;
   }
 
   serializeJson(doc, output);
-  if(doc["reed"] || doc["motion"]) {
+  if(doc["reed"] == 1 || doc["motion"] == 1) {
     if (client.connect(host, port)) {
-      client.println("GET /event HTTP/1.1");
+      client.println("POST /event HTTP/1.1");
       client.print("Host: ");
       client.println(host);
       client.println("Content-Type: application/json");
@@ -71,5 +69,5 @@ void loop() {
     }
   }
 
-  delay(250);
+  delay(500);
 }
