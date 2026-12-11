@@ -14,6 +14,7 @@ def event():
     cursor = connect.cursor()
 
     if reedValue == 1 or motionValue == 1:
+        # using 1 and 0 rather true and false because sqlite has no boolean value, which is stupid.
         print(f"Reed = {reedValue} Motion = {motionValue}")
         cursor.execute("INSERT INTO events (reed, motion, time) VALUES(?, ?, ?)", (reedValue, motionValue, datetime.datetime.now()))
         connect.commit()
