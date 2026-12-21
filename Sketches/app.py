@@ -1,9 +1,17 @@
-from flask import Flask, request
+from flask import Flask, request, render_template
 import sqlite3
 import datetime
 
 app = Flask(__name__)
 connect = sqlite3.connect("database.db")
+
+@app.route("/")
+def index():
+    connect = sqlite3.connect("database.db")
+    cursor = connect.cursor()
+    cursor.execute("SELECT * FROM events")
+    data = cursor.fetchall()
+    return render_template("index.html", events=data)
 
 @app.route("/event", methods = ["POST"])
 def event():
