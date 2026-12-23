@@ -28,5 +28,13 @@ def event():
         connect.commit()
     return "hi"
 
+@app.route("/poll", methods = ["GET"])
+def poll():
+    connect = sqlite3.connect("database.db")
+    cursor = connect.cursor()
+    cursor.execute("SELECT * FROM events")
+    data = cursor.fetchall()
+    return data
+
 if __name__ == "__main__":
     app.run(host = "0.0.0.0", port = 3000, debug = True)
